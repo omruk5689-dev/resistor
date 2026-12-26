@@ -9,6 +9,12 @@ const errorMessage = document.getElementById("value-error");
 const circuitStatus = document.getElementById("circuit-status");
 
 const unitSelects = [unitSide, unitBar];
+const unitScales = {
+  ohm: 1,
+  kiloohm: 1e3,
+  megaohm: 1e6,
+  milliohm: 1e-3,
+};
 
 function syncUnit(event) {
   unitSelects.forEach((select) => {
@@ -58,7 +64,13 @@ form.addEventListener("submit", (event) => {
   }
 
   clearError();
-  showCircuit(Number(rawValue) === 0);
+
+  const value = Number(rawValue);
+  const ohms = value * unitScales[unitBar.value];
+  // Brighter for lower resistance (higher current), stepping evenly per decade.
+  const ledLevel = ohms > 0 ? Math.min(1, Math.max(0, (6 - Math.log10(ohms)) / 5)) : 0;
+  circuitCard.style.setProperty("--led-level", ledLevel.toFixed(3));
+  showCircuit(value === 0);
 });
 
 valueInput.addEventListener("input", clearError);
