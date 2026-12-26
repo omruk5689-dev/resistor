@@ -108,21 +108,14 @@ img {
   pointer-events: none;
 }
 
-/* On wide screens the doodles live in the outer margins and stay pinned to the viewport corners. */
-@media (min-width: 1321px) {
-  .corner-doodles {
-    position: fixed;
-  }
-}
-
 .doodle-cluster {
   position: absolute;
-  width: 170px;
-  height: 116px;
+  width: 176px;
+  height: 68px;
 }
 
 .doodle-cluster--tr {
-  top: clamp(6px, 2.2vh, 22px);
+  top: clamp(8px, 2.2vh, 22px);
   right: clamp(10px, 1.8vw, 24px);
   transform: scale(0.86);
   transform-origin: top right;
@@ -135,18 +128,57 @@ img {
   transform-origin: bottom left;
 }
 
+.doodle-cluster--tl,
+.doodle-cluster--br,
+.doodle-cluster--ml,
+.doodle-cluster--mr {
+  display: none;
+}
+
 .doodle-cluster--tl {
-  top: clamp(6px, 2.2vh, 22px);
-  left: clamp(8px, 2.4vw, 30px);
-  width: 96px;
-  height: 84px;
+  top: clamp(8px, 2.2vh, 22px);
+  left: clamp(10px, 1.8vw, 24px);
+  transform: scale(0.86);
+  transform-origin: top left;
 }
 
 .doodle-cluster--br {
-  right: clamp(8px, 2.4vw, 30px);
+  right: clamp(10px, 1.8vw, 24px);
   bottom: clamp(8px, 2vh, 22px);
-  width: 118px;
-  height: 100px;
+  transform: scale(0.86);
+  transform-origin: bottom right;
+}
+
+.doodle-cluster--ml {
+  left: clamp(22px, 2.4vw, 46px);
+  top: 44%;
+  width: 92px;
+  height: 112px;
+}
+
+.doodle-cluster--mr {
+  right: clamp(22px, 2.4vw, 46px);
+  top: 54%;
+  width: 92px;
+  height: 112px;
+}
+
+@media (min-width: 1321px) {
+  .corner-doodles {
+    position: fixed;
+  }
+
+  .doodle-cluster--ml,
+  .doodle-cluster--mr {
+    display: block;
+  }
+}
+
+@media (min-width: 1400px) {
+  .doodle-cluster--tl,
+  .doodle-cluster--br {
+    display: block;
+  }
 }
 
 .doodle {
@@ -711,11 +743,6 @@ img {
 }
 
 @media (max-width: 1320px) {
-  .doodle-cluster--tl,
-  .doodle-cluster--br {
-    display: none;
-  }
-
   .doodle-cluster--tr {
     right: 12px;
     transform: scale(0.75);
