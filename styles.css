@@ -109,21 +109,21 @@ img {
 
 .doodle-cluster {
   position: absolute;
-  width: 176px;
-  height: 68px;
+  width: 220px;
+  height: 156px;
 }
 
 .doodle-cluster--tr {
   top: clamp(8px, 2.2vh, 22px);
   right: clamp(10px, 1.8vw, 24px);
-  transform: scale(0.86);
+  transform: scale(0.8);
   transform-origin: top right;
 }
 
 .doodle-cluster--bl {
   bottom: clamp(8px, 2vh, 22px);
   left: clamp(10px, 1.8vw, 24px);
-  transform: scale(0.86);
+  transform: scale(0.8);
   transform-origin: bottom left;
 }
 
@@ -137,29 +137,33 @@ img {
 .doodle-cluster--tl {
   top: clamp(8px, 2.2vh, 22px);
   left: clamp(10px, 1.8vw, 24px);
-  transform: scale(0.86);
+  transform: scale(0.8);
   transform-origin: top left;
 }
 
 .doodle-cluster--br {
   right: clamp(10px, 1.8vw, 24px);
   bottom: clamp(8px, 2vh, 22px);
-  transform: scale(0.86);
+  transform: scale(0.8);
   transform-origin: bottom right;
 }
 
 .doodle-cluster--ml {
-  left: clamp(22px, 2.4vw, 46px);
-  top: 44%;
-  width: 92px;
-  height: 112px;
+  left: clamp(18px, 2.4vw, 46px);
+  top: 41%;
+  width: 112px;
+  height: 236px;
+  transform: scale(0.86);
+  transform-origin: left center;
 }
 
 .doodle-cluster--mr {
-  right: clamp(22px, 2.4vw, 46px);
-  top: 54%;
-  width: 92px;
-  height: 112px;
+  right: clamp(18px, 2.4vw, 46px);
+  top: 52%;
+  width: 112px;
+  height: 236px;
+  transform: scale(0.86);
+  transform-origin: right center;
 }
 
 @media (min-width: 1321px) {
@@ -185,7 +189,7 @@ img {
   left: var(--x, 0);
   top: var(--y, 0);
   height: auto;
-  opacity: 0.27;
+  opacity: 0.31;
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
@@ -722,33 +726,33 @@ img {
 @media (max-width: 1320px) {
   .doodle-cluster--tr {
     right: 12px;
-    transform: scale(0.75);
+    transform: scale(0.68);
   }
 
   .doodle-cluster--bl {
     left: 12px;
-    transform: scale(0.75);
+    transform: scale(0.68);
   }
 }
 
 @media (max-width: 900px) {
   .doodle-cluster--tr {
-    transform: scale(0.7);
+    transform: scale(0.62);
   }
 
   .doodle-cluster--bl {
-    transform: scale(0.7);
+    transform: scale(0.62);
   }
 }
 
 @media (max-width: 780px) {
   .doodle-cluster--tr {
     top: 0;
-    transform: scale(0.64);
+    transform: scale(0.48);
   }
 
   .doodle-cluster--bl {
-    transform: scale(0.64);
+    transform: scale(0.48);
   }
 }
 
