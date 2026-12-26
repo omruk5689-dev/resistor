@@ -30,6 +30,7 @@ unitSelects.forEach((select) => {
 
 function showCircuit(broken) {
   circuitCard.classList.toggle("is-broken", broken);
+  circuitCard.classList.toggle("is-lit", !broken);
   normalImage.setAttribute("aria-hidden", String(broken));
   brokenImage.setAttribute("aria-hidden", String(!broken));
   circuitStatus.textContent = broken
@@ -68,7 +69,7 @@ form.addEventListener("submit", (event) => {
   const value = Number(rawValue);
   const ohms = value * unitScales[unitBar.value];
   // Brighter for lower resistance (higher current), stepping evenly per decade.
-  const ledLevel = ohms > 0 ? Math.min(1, Math.max(0, (6 - Math.log10(ohms)) / 5)) : 0;
+  const ledLevel = ohms > 0 ? Math.min(1, Math.max(0, (6 - Math.log10(ohms)) / 4)) : 0;
   circuitCard.style.setProperty("--led-level", ledLevel.toFixed(3));
   showCircuit(value === 0);
 });
