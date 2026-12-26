@@ -13,8 +13,40 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <img class="corner-symbol corner-symbol--ohm" src="assets/ohm-symbol.png" alt="" aria-hidden="true">
-  <img class="corner-symbol corner-symbol--resistor" src="assets/resistor-symbol.png" alt="" aria-hidden="true">
+  <div class="corner-doodles" aria-hidden="true">
+    <div class="doodle-cluster doodle-cluster--tr">
+      <img class="doodle" src="assets/resistor-symbol.png" alt="" style="--x: 58px; --y: 22px; width: 44px; --rot: 18deg; --dur: 7.2s; --delay: -1.2s;">
+      <img class="doodle" src="assets/ohm-symbol.png" alt="" style="--x: 118px; --y: 8px; width: 26px; --rot: -10deg; --dur: 8.4s; --delay: -3.1s;">
+      <img class="doodle" src="assets/ohm-symbol.png" alt="" style="--x: 20px; --y: 56px; width: 18px; --rot: 24deg; --dur: 6.8s; --delay: -0.4s;">
+      <img class="doodle" src="assets/resistor-symbol.png" alt="" style="--x: 72px; --y: 64px; width: 34px; --rot: -22deg; --dur: 8.9s; --delay: -5s;">
+      <img class="doodle" src="assets/ohm-symbol.png" alt="" style="--x: 140px; --y: 50px; width: 30px; --rot: 12deg; --dur: 7.7s; --delay: -2.2s;">
+      <img class="doodle" src="assets/resistor-symbol.png" alt="" style="--x: 6px; --y: 8px; width: 28px; --rot: -32deg; --dur: 9.4s; --delay: -6.1s;">
+      <img class="doodle" src="assets/ohm-symbol.png" alt="" style="--x: 106px; --y: 88px; width: 16px; --rot: -18deg; --dur: 6.3s; --delay: -3.7s;">
+    </div>
+
+    <div class="doodle-cluster doodle-cluster--bl">
+      <img class="doodle" src="assets/ohm-symbol.png" alt="" style="--x: 18px; --y: 38px; width: 36px; --rot: -8deg; --dur: 8.1s; --delay: -2.5s;">
+      <img class="doodle" src="assets/resistor-symbol.png" alt="" style="--x: 62px; --y: 10px; width: 48px; --rot: 12deg; --dur: 7.4s; --delay: -0.8s;">
+      <img class="doodle" src="assets/ohm-symbol.png" alt="" style="--x: 72px; --y: 58px; width: 22px; --rot: 20deg; --dur: 6.7s; --delay: -4.4s;">
+      <img class="doodle" src="assets/resistor-symbol.png" alt="" style="--x: 112px; --y: 42px; width: 32px; --rot: -16deg; --dur: 9.1s; --delay: -3.2s;">
+      <img class="doodle" src="assets/ohm-symbol.png" alt="" style="--x: 8px; --y: 80px; width: 18px; --rot: 18deg; --dur: 7.9s; --delay: -5.8s;">
+      <img class="doodle" src="assets/resistor-symbol.png" alt="" style="--x: 126px; --y: 74px; width: 26px; --rot: 26deg; --dur: 6.5s; --delay: -1.6s;">
+      <img class="doodle" src="assets/ohm-symbol.png" alt="" style="--x: 48px; --y: 90px; width: 15px; --rot: -20deg; --dur: 8.6s; --delay: -0.2s;">
+    </div>
+
+    <div class="doodle-cluster doodle-cluster--tl">
+      <img class="doodle" src="assets/ohm-symbol.png" alt="" style="--x: 22px; --y: 24px; width: 20px; --rot: -14deg; --dur: 7.8s; --delay: -1.9s;">
+      <img class="doodle" src="assets/resistor-symbol.png" alt="" style="--x: 48px; --y: 8px; width: 34px; --rot: 8deg; --dur: 8.7s; --delay: -4.1s;">
+      <img class="doodle" src="assets/ohm-symbol.png" alt="" style="--x: 8px; --y: 56px; width: 14px; --rot: 22deg; --dur: 6.6s; --delay: -0.7s;">
+    </div>
+
+    <div class="doodle-cluster doodle-cluster--br">
+      <img class="doodle" src="assets/resistor-symbol.png" alt="" style="--x: 26px; --y: 26px; width: 36px; --rot: -12deg; --dur: 8.2s; --delay: -2.8s;">
+      <img class="doodle" src="assets/ohm-symbol.png" alt="" style="--x: 76px; --y: 12px; width: 22px; --rot: 14deg; --dur: 7.1s; --delay: -5.2s;">
+      <img class="doodle" src="assets/resistor-symbol.png" alt="" style="--x: 82px; --y: 58px; width: 26px; --rot: 22deg; --dur: 9.3s; --delay: -0.9s;">
+      <img class="doodle" src="assets/ohm-symbol.png" alt="" style="--x: 40px; --y: 72px; width: 15px; --rot: -24deg; --dur: 6.9s; --delay: -3.5s;">
+    </div>
+  </div>
 
   <main class="page">
     <header class="intro">
@@ -27,21 +59,27 @@
     <section class="playground" aria-label="Interactive resistor circuit">
       <div class="playground__stage">
         <figure class="circuit-card" id="circuit-card">
-          <img
-            class="circuit-img circuit-img--normal"
-            src="assets/circuit-normal.png"
-            alt="A 9V battery connected to a resistor and a working LED."
-            width="540" height="842"
-            draggable="false"
-          >
-          <img
-            class="circuit-img circuit-img--broken"
-            src="assets/circuit-broken.png"
-            alt="The LED has burst after too much electricity flowed through the circuit."
-            width="540" height="842"
-            draggable="false"
-            aria-hidden="true"
-          >
+          <div class="circuit-frame">
+            <img
+              class="circuit-img circuit-img--normal"
+              src="assets/circuit-normal.png"
+              alt="A 9V battery connected to a resistor and a glowing LED."
+              width="540" height="842"
+              draggable="false"
+            >
+            <img
+              class="circuit-img circuit-img--broken"
+              src="assets/circuit-broken.png"
+              alt="The LED has burst after too much electricity flowed through the circuit."
+              width="540" height="842"
+              draggable="false"
+              aria-hidden="true"
+            >
+            <span class="led-glow" aria-hidden="true">
+              <span class="led-halo"></span>
+              <span class="led-bulb"></span>
+            </span>
+          </div>
         </figure>
 
         <div class="unit-picker">
