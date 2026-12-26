@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How do resistors work?</title>
+  <meta name="description" content="A friendly, hands-on guide to how resistors keep electricity flowing safely.">
+  <meta name="theme-color" content="#d8c2a0">
+  <link rel="icon" type="image/png" href="assets/ohm-symbol.png">
+  <link rel="preload" href="assets/fonts/shantell-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/shantell-sans-omega.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <img class="corner-symbol corner-symbol--ohm" src="assets/ohm-symbol.png" alt="" aria-hidden="true">
+  <img class="corner-symbol corner-symbol--resistor" src="assets/resistor-symbol.png" alt="" aria-hidden="true">
+
+  <main class="page">
+    <header class="intro">
+      <h1 class="intro__title">How do <span class="scribble">resistors</span> work?</h1>
+      <p class="intro__text">
+        Imagine water flowing through a garden hose. A resistor is like a gentle squeeze on that hose — it slows the flow so nothing gets too much. In a circuit, it does the same job for electricity, keeping parts safe. Without one, the tiny LED in your night-light could pop! Resistors protect the gadgets we use every day.
+      </p>
+    </header>
+
+    <section class="playground" aria-label="Interactive resistor circuit">
+      <div class="playground__stage">
+        <figure class="circuit-card" id="circuit-card">
+          <img
+            class="circuit-img circuit-img--normal"
+            src="assets/circuit-normal.png"
+            alt="A 9V battery connected to a resistor and a working LED."
+            width="540" height="842"
+            draggable="false"
+          >
+          <img
+            class="circuit-img circuit-img--broken"
+            src="assets/circuit-broken.png"
+            alt="The LED has burst after too much electricity flowed through the circuit."
+            width="540" height="842"
+            draggable="false"
+            aria-hidden="true"
+          >
+        </figure>
+
+        <div class="unit-picker">
+          <label class="unit-picker__label" for="unit-side">Resistance unit</label>
+          <div class="select-wrap">
+            <select class="unit-select" id="unit-side">
+              <option value="ohm">Ohm (Ω)</option>
+              <option value="kiloohm">Kiloohm (kΩ)</option>
+              <option value="megaohm">Megaohm (MΩ)</option>
+              <option value="milliohm">Milliohm (mΩ)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <form class="value-controls" id="resistor-form" novalidate>
+        <div class="value-controls__row">
+          <div class="control-box control-box--unit">
+            <div class="select-wrap select-wrap--box">
+              <select class="unit-select" id="unit-bar" aria-label="Resistance unit">
+                <option value="ohm">Ohm (Ω)</option>
+                <option value="kiloohm">Kiloohm (kΩ)</option>
+                <option value="megaohm">Megaohm (MΩ)</option>
+                <option value="milliohm">Milliohm (mΩ)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="control-box control-box--value">
+            <img class="control-box__resistor" src="assets/resistor.png" alt="" aria-hidden="true">
+            <input
+              class="value-input"
+              id="resistance-value"
+              name="resistance"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Enter value"
+              aria-label="Resistance value"
+              aria-describedby="value-error"
+            >
+          </div>
+
+          <button class="start-btn" type="submit">Start</button>
+        </div>
+        <p class="value-controls__error" id="value-error" role="alert" hidden>Please enter a number like 220.</p>
+      </form>
+
+      <p class="sr-only" id="circuit-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>
