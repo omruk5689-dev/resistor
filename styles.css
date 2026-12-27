@@ -706,6 +706,130 @@ img {
   }
 }
 
+/* ---------- Learn section ---------- */
+
+.learn {
+  margin-top: clamp(52px, 7vw, 84px);
+}
+
+.learn__header {
+  max-width: 760px;
+  margin-bottom: clamp(22px, 3vw, 30px);
+}
+
+.learn__title {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.learn__intro {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: clamp(19px, 1.9vw, 22px);
+  font-weight: 450;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.learn__cards {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learn-card {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.72fr) minmax(0, 1.45fr);
+  gap: clamp(14px, 3vw, 34px);
+  padding: clamp(20px, 2.7vw, 28px) clamp(20px, 2.8vw, 30px);
+  background: var(--sand-light);
+  border: 2.5px solid var(--line-strong);
+  border-radius: 22px;
+  box-shadow:
+    0 10px 22px rgba(64, 42, 24, 0.12),
+    0 2px 0 rgba(64, 42, 24, 0.1);
+}
+
+.learn-card__question {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(21px, 2.1vw, 25px);
+  font-weight: 700;
+  line-height: 1.22;
+  text-wrap: pretty;
+}
+
+.learn-card__number {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 42px;
+  height: 36px;
+  padding: 0 8px;
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1;
+  background: var(--sand-lighter);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+}
+
+.learn-card__answer {
+  color: var(--ink-soft);
+  font-size: clamp(18px, 1.75vw, 21px);
+  font-weight: 450;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.learn-card__answer p {
+  margin: 0 0 12px;
+}
+
+.learn-card__answer p:last-child,
+.learn-card__answer ul:last-child {
+  margin-bottom: 0;
+}
+
+.learn-card__answer strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.learn-card__list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learn-card__list li {
+  position: relative;
+  padding-left: 21px;
+}
+
+.learn-card__list li::before {
+  content: "";
+  position: absolute;
+  top: 0.64em;
+  left: 3px;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (min-width: 1321px) {
@@ -894,6 +1018,29 @@ img {
 
   .value-input::placeholder {
     font-size: 18px;
+  }
+
+  .learn-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 19px 18px 21px;
+    border-radius: 18px;
+  }
+
+  .learn-card__question {
+    gap: 10px;
+    font-size: 21px;
+  }
+
+  .learn-card__number {
+    min-width: 39px;
+    height: 33px;
+    font-size: 16px;
+  }
+
+  .learn-card__answer {
+    font-size: 18px;
+    line-height: 1.52;
   }
 }
 
