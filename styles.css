@@ -333,6 +333,8 @@ img {
 }
 
 .circuit-img {
+  position: relative;
+  z-index: 1;
   grid-area: 1 / 1;
   width: 100%;
   height: 100%;
@@ -376,6 +378,7 @@ img {
 
 .led-halo {
   position: absolute;
+  z-index: 0;
   left: 78.33%;
   top: 4.28%;
   width: 23%;
@@ -383,11 +386,11 @@ img {
   border-radius: 50%;
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(255, 250, 224, 0.98) 0%,
-    rgba(255, 238, 176, 0.78) 18%,
-    rgba(255, 226, 130, 0.38) 38%,
-    rgba(255, 222, 128, 0.12) 56%,
-    rgba(255, 222, 128, 0) 72%
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 252, 243, 0.96) 18%,
+    rgba(252, 245, 231, 0.72) 38%,
+    rgba(247, 238, 218, 0.38) 56%,
+    rgba(247, 238, 218, 0) 74%
   );
   filter: blur(1px);
   opacity: 0;
@@ -399,25 +402,73 @@ img {
   opacity: var(--led-level, 1);
 }
 
+.led-base {
+  position: absolute;
+  z-index: 2;
+  left: 78.33%;
+  top: 6.48%;
+  width: 5.35%;
+  height: 1.8%;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    #8b8b8b 0%,
+    #7f7f7f 42%,
+    #777777 72%,
+    #8f8f8f 88%,
+    #7d7d7d 100%
+  );
+  border-radius: 26% 26% 42% 42% / 30% 30% 62% 62%;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transform: translate(-50%, -50%);
+}
+
+.led-base::after {
+  content: "";
+  position: absolute;
+  right: 3%;
+  bottom: 14%;
+  left: 3%;
+  height: 26%;
+  background: rgba(160, 160, 160, 0.82);
+  border-radius: 50%;
+}
+
 .led-bulb {
   position: absolute;
+  z-index: 2;
   left: 78.33%;
   top: 4.28%;
   width: 4.5%;
   height: 4.15%;
   border-radius: 50% 50% 16% 16% / 56% 56% 12% 12%;
   background: radial-gradient(
-    circle at 42% 28%,
-    #f8f8f8 0%,
+    circle at 42% 26%,
+    #f7f7f7 0%,
     #eeeeee 48%,
-    #e8e8e8 100%
+    #e6e6e6 100%
   );
   transform: translate(-50%, -50%);
-  transition: filter 0.45s ease;
 }
 
-.circuit-card.is-lit .led-bulb {
-  filter: brightness(calc(1 + var(--led-level, 1) * 0.12));
+.led-bulb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 42%,
+    #ffffff 0%,
+    #fffef9 34%,
+    rgba(255, 253, 245, 0.86) 62%,
+    rgba(245, 245, 243, 0.55) 100%
+  );
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.circuit-card.is-lit .led-bulb::after {
+  opacity: var(--led-level, 1);
 }
 
 .unit-picker {
@@ -1093,7 +1144,7 @@ img {
   }
 
   .led-halo,
-  .led-bulb {
+  .led-bulb::after {
     transition: none;
   }
 
