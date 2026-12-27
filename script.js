@@ -7,6 +7,9 @@ const normalImage = circuitCard.querySelector(".circuit-img--normal");
 const brokenImage = circuitCard.querySelector(".circuit-img--broken");
 const errorMessage = document.getElementById("value-error");
 const circuitStatus = document.getElementById("circuit-status");
+const readout = document.getElementById("simulation-readout");
+const currentReading = document.getElementById("current-reading");
+const currentMessage = document.getElementById("current-message");
 
 const unitSelects = [unitSide, unitBar];
 const unitScales = {
@@ -15,6 +18,12 @@ const unitScales = {
   megaohm: 1e6,
   milliohm: 1e-3,
 };
+
+// Circuit defaults: 5 V supply, 2 V LED forward voltage, 20 mA recommended max.
+const SUPPLY_VOLTAGE = 5;
+const LED_FORWARD_VOLTAGE = 2;
+const LED_MAX_CURRENT = 0.02;
+const LED_BURNOUT_CURRENT = 0.03;
 
 function syncUnit(event) {
   unitSelects.forEach((select) => {
@@ -28,14 +37,55 @@ unitSelects.forEach((select) => {
   select.addEventListener("change", syncUnit);
 });
 
+function parseResistance(text) {
+  // Accept thousands separators like 220,000 and decimal commas like 0,22.
+  if (/^\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(text)) {
+    return Number(text.replace(/,/g, ""));
+  }
+  if (/^(?:\d+(?:\.\d*)?|\.\d+|\d+,\d+|,\d+)$/.test(text)) {
+    return Number(text.replace(",", "."));
+  }
+  return NaN;
+}
+
+function formatMagnitude(value) {
+  if (value >= 100) return value.toFixed(0);
+  if (value >= 10) return value.toFixed(1);
+  return value.toFixed(2);
+}
+
+function formatCurrent(amps) {
+  if (!Number.isFinite(amps)) return "short circuit";
+  const units = [
+    [1e6, "MA"],
+    [1e3, "kA"],
+    [1, "A"],
+    [1e-3, "mA"],
+    [1e-6, "µA"],
+    [1e-9, "nA"],
+  ];
+  for (const [scale, label] of units) {
+    if (amps >= scale) {
+      return `${formatMagnitude(amps / scale)} ${label}`;
+    }
+  }
+  return `${formatMagnitude(amps / 1e-12)} pA`;
+}
+
 function showCircuit(broken) {
   circuitCard.classList.toggle("is-broken", broken);
   circuitCard.classList.toggle("is-lit", !broken);
   normalImage.setAttribute("aria-hidden", String(broken));
   brokenImage.setAttribute("aria-hidden", String(!broken));
-  circuitStatus.textContent = broken
-    ? "Zero resistance lets too much electricity through, so the LED has burst."
-    : "The LED is working normally.";
+}
+
+function showReadout(currentText, message, severity) {
+  readout.hidden = false;
+  currentReading.textContent = `Current: ${currentText}`;
+  currentMessage.textContent = message;
+  currentMessage.classList.toggle("is-warning", severity === "warning");
+  currentMessage.classList.toggle("is-critical", severity === "critical");
+  circuitStatus.textContent = `Current: ${currentText}. ${message}`;
 }
 
 function clearError() {
@@ -56,22 +106,68 @@ function showError() {
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const rawValue = valueInput.value.trim().replace(",", ".");
-  const isNumber = /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(rawValue);
+  const value = parseResistance(valueInput.value.trim());
 
-  if (!isNumber) {
+  if (!Number.isFinite(value)) {
     showError();
     return;
   }
 
   clearError();
 
-  const value = Number(rawValue);
-  const ohms = value * unitScales[unitBar.value];
-  // Brighter for lower resistance (higher current), stepping evenly per decade.
-  const ledLevel = ohms > 0 ? Math.min(1, Math.max(0, (6 - Math.log10(ohms)) / 4)) : 0;
+  const ohms = Number((value * unitScales[unitBar.value]).toPrecision(12));
+
+  // With no resistance there is no finite current to calculate.
+  if (!(ohms > 0)) {
+    circuitCard.style.setProperty("--led-level", "0");
+    showCircuit(true);
+    showReadout(
+      "short circuit",
+      "Critical: 0 Ω lets unlimited current flow, so the LED has burnt out.",
+      "critical"
+    );
+    return;
+  }
+
+  const current = (SUPPLY_VOLTAGE - LED_FORWARD_VOLTAGE) / ohms;
+  const currentText = formatCurrent(current);
+  const currentRatio = current / LED_MAX_CURRENT;
+  const burntOut = current > LED_BURNOUT_CURRENT;
+
+  let message;
+  let severity = "";
+
+  if (burntOut) {
+    message =
+      current >= LED_MAX_CURRENT * 3
+        ? `Critical: extremely high current — over the ${formatCurrent(LED_MAX_CURRENT)} LED limit. The LED has burnt out.`
+        : `Critical: dangerously high current — over the ${formatCurrent(LED_BURNOUT_CURRENT)} absolute maximum. The LED has burnt out.`;
+    severity = "critical";
+  } else if (current > LED_MAX_CURRENT) {
+    message = `Warning: very high current — above the ${formatCurrent(LED_MAX_CURRENT)} recommended limit. LED burnout risk.`;
+    severity = "warning";
+  } else if (currentRatio >= 0.95) {
+    message = "Near the recommended maximum — safe.";
+  } else if (currentRatio >= 0.5) {
+    message = "Bright LED — safe.";
+  } else if (currentRatio >= 0.2) {
+    message = "Normal, comfortable brightness.";
+  } else if (currentRatio >= 0.05) {
+    message = "Noticeably dimmer.";
+  } else if (currentRatio >= 0.005) {
+    message = "Very dim.";
+  } else if (currentRatio >= 0.0005) {
+    message = "Almost off.";
+  } else {
+    message = "Completely or nearly off.";
+  }
+
+  // Perceived brightness follows the calculated current, capped at the rated maximum.
+  const safeCurrent = Math.min(current, LED_MAX_CURRENT);
+  const ledLevel = burntOut ? 0 : Math.sqrt(safeCurrent / LED_MAX_CURRENT);
   circuitCard.style.setProperty("--led-level", ledLevel.toFixed(3));
-  showCircuit(value === 0);
+  showCircuit(burntOut);
+  showReadout(currentText, message, severity);
 });
 
 valueInput.addEventListener("input", clearError);
