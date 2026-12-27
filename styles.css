@@ -109,21 +109,21 @@ img {
 
 .doodle-cluster {
   position: absolute;
-  width: 258px;
-  height: 186px;
+  width: 300px;
+  height: 216px;
 }
 
 .doodle-cluster--tr {
   top: clamp(8px, 2.2vh, 22px);
   right: clamp(10px, 1.8vw, 24px);
-  transform: scale(0.72);
+  transform: scale(0.62);
   transform-origin: top right;
 }
 
 .doodle-cluster--bl {
   bottom: clamp(8px, 2vh, 22px);
   left: clamp(10px, 1.8vw, 24px);
-  transform: scale(0.72);
+  transform: scale(0.62);
   transform-origin: bottom left;
 }
 
@@ -137,14 +137,14 @@ img {
 .doodle-cluster--tl {
   top: clamp(8px, 2.2vh, 22px);
   left: clamp(10px, 1.8vw, 24px);
-  transform: scale(0.72);
+  transform: scale(0.62);
   transform-origin: top left;
 }
 
 .doodle-cluster--br {
   right: clamp(10px, 1.8vw, 24px);
   bottom: clamp(8px, 2vh, 22px);
-  transform: scale(0.72);
+  transform: scale(0.62);
   transform-origin: bottom right;
 }
 
@@ -181,14 +181,14 @@ img {
   .doodle-cluster--tl,
   .doodle-cluster--br {
     display: block;
-    transform: scale(0.56);
+    transform: scale(0.48);
   }
 }
 
 @media (min-width: 1440px) {
   .doodle-cluster--tl,
   .doodle-cluster--br {
-    transform: scale(0.72);
+    transform: scale(0.62);
   }
 }
 
@@ -197,7 +197,7 @@ img {
   .doodle-cluster--tr,
   .doodle-cluster--bl,
   .doodle-cluster--br {
-    transform: scale(0.84);
+    transform: scale(0.72);
   }
 }
 
@@ -777,33 +777,33 @@ img {
 @media (max-width: 1320px) {
   .doodle-cluster--tr {
     right: 12px;
-    transform: scale(0.62);
+    transform: scale(0.53);
   }
 
   .doodle-cluster--bl {
     left: 12px;
-    transform: scale(0.62);
+    transform: scale(0.53);
   }
 }
 
 @media (max-width: 900px) {
   .doodle-cluster--tr {
-    transform: scale(0.56);
+    transform: scale(0.48);
   }
 
   .doodle-cluster--bl {
-    transform: scale(0.56);
+    transform: scale(0.48);
   }
 }
 
 @media (max-width: 780px) {
   .doodle-cluster--tr {
     top: 0;
-    transform: scale(0.42);
+    transform: scale(0.36);
   }
 
   .doodle-cluster--bl {
-    transform: scale(0.42);
+    transform: scale(0.36);
   }
 }
 
@@ -900,13 +900,13 @@ img {
 @media (max-width: 460px) {
   .doodle-cluster--tr {
     right: 8px;
-    transform: scale(0.4);
+    transform: scale(0.34);
   }
 
   .doodle-cluster--bl {
     bottom: 6px;
     left: 8px;
-    transform: scale(0.4);
+    transform: scale(0.34);
   }
 
   .unit-picker {
