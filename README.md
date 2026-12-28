@@ -1,7 +1,7 @@
 # The Resistor
 <img width="1920" height="1080" alt="ressitpr" src="https://github.com/user-attachments/assets/41f68394-1dc3-4320-8702-525b22720b0a" />
 
-The Resistor is a simple, interactive educational website designed to help beginners, especially children, understand resistors and how they work in electronic circuits. It uses simple explanations, illustrations, and an interactive circuit to make learning easier and more engaging.
+The Resistor is a simple interactive educational site to help beginners, especially children, understand what a resistor is and how it works in an electrical circuit It does this using simple explanations, pictures and an interactive circuit making it fun to learn
 
 ## What You Can Learn
 
