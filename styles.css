@@ -285,6 +285,10 @@ img {
   text-underline-offset: 0.12em;
 }
 
+.ohm-letter {
+  font-size: 0.74em;
+}
+
 .intro__text {
   max-width: 848px;
   margin: 0;
