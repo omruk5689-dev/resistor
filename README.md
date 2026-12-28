@@ -5,17 +5,17 @@ The Resistor is a simple interactive educational site to help beginners, especia
 
 ## What You Can Learn
 
-- What a resistor is.
+- What a resistor is
 - Why resistors are important in electronics.
 - How resistors control the flow of electric current.
-- How resistance affects an LED's brightness.
+- How resistance affects an LEDs brightness.
 - What happens when resistance is increased or decreased.
 
 ## Image Assets and Credits
 
 - Circuit visuals are credited to **Tinkercad**.
 - Electronic symbols and other visual assets were collected from the internet.
-- Any externally sourced visual assets whose exact source is not identifiable are credited as sourced from the internet.
+-All images which are externally sourced but the exact source can’t be identified are attributed to the internet.
 
 ## Fonts
 
